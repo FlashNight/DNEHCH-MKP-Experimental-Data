@@ -1,38 +1,29 @@
-# DNEHCH: instance-level results for the multiple knapsack problem
+# Benchmark Results for the Multiple Knapsack Problem
 
-This repository contains the instance-level experimental results used in the
-DNEHCH study of the multiple knapsack problem (MKP). It contains one data file:
-`instance_level_results_2100.xlsx`.
+Instance-level experimental summaries for the DNEHCH study of the multiple
+knapsack problem (MKP).
 
-## Workbook contents
+## At a glance
 
-The workbook has one worksheet, `Instance results`. Rows 1 and 2 contain
-grouped column headings; rows 3-2102 contain one row per benchmark instance.
-The first three columns give the benchmark group, instance ID, and known optimum.
-The remaining columns give five measures for each of eight algorithms:
-DNEHCH, DisPSO, GTOA, RTEA, T3-TMDDE, FFLA1, I-EHCH, and K-EHCH. The first
-six are the main comparison algorithms; I-EHCH and K-EHCH are ablation variants.
+| Dataset | Summary |
+| --- | --- |
+| Data file | [MKP_2100_Instance_Results.xlsx](MKP_2100_Instance_Results.xlsx) |
+| Instances | 2,100: SMALL (180) and FK1-FK4 (480 each) |
+| Algorithms | DNEHCH; five comparison methods (DisPSO, GTOA, RTEA, T3-TMDDE, FFLA1); and two ablation variants (I-EHCH, K-EHCH) |
+| Runs | 25 independent runs per algorithm and instance |
+| Known optima | 2,070 available; 30 unavailable |
 
-For each algorithm, `Best`, `Mean`, `Worst`, and `SD` summarize the final
-objective values from 25 independent runs. `Best` is the maximum, `Worst` is
-the minimum, and `SD` is the sample standard deviation. `Mean total time (s)`
-is the mean wall-clock runtime per run, in seconds. Numerical cells retain
-their stored values even where Excel displays rounded decimals.
+## Reading the workbook
 
-## Coverage and missing optima
+The `Instance results` sheet has two header rows and one data row per instance.
 
-The 2100 rows comprise 180 SMALL instances and 480 instances in each of FK1,
-FK2, FK3, and FK4. A known optimum is recorded for 2070 instances. In the
-other 30 rows, the `Known optimum` cell is intentionally blank; those rows
-are identifiable by filtering that column. A blank cell means the optimum
-was not available in the source results, **not** that the instance has no
-mathematical optimum. All eight algorithms' summary measures are present for
-those 30 rows. Analyses requiring known optima use the 2070-instance subset.
+| Columns | Meaning |
+| --- | --- |
+| `Group`, `Instance ID` | Benchmark set and instance identifier |
+| `Opt` | Known optimum, if available |
+| `Best`, `Mean`, `Worst`, `SD` | Final objective-value statistics across 25 runs for each algorithm. `Best` is the maximum, `Worst` the minimum, and `SD` the sample standard deviation. |
+| `Mean runtime (s)` | Mean wall-clock runtime per run, in seconds |
 
-## Scope
-
-This file contains per-instance summaries, not the 25 individual run records,
-random seeds, tuning results, convergence traces, or algorithm source code.
-Consequently, it does not by itself reproduce the runs or the complete
-experimental workflow. The original benchmark instance files are not
-redistributed here; their source is identified in the manuscript.
+The 30 blank `Opt` cells mean that reference optima were unavailable, not that
+those instances lack mathematical optima. Analyses requiring known optima use
+the other 2,070 instances.
